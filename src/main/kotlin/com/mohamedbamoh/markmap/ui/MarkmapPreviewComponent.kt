@@ -86,7 +86,9 @@ class MarkmapPreviewComponent {
         val script = """
             try {
                 if (typeof updateMarkmap === 'function') {
-                    const decodedContent = atob('$base64Content');
+                    const binary = atob('$base64Content');
+                    const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+                    const decodedContent = new TextDecoder('utf-8').decode(bytes);
                     updateMarkmap(decodedContent);
                 }
             } catch (error) {
